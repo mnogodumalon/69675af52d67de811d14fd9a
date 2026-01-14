@@ -1,0 +1,584 @@
+{
+  "appgroup_id": "69675af52d67de811d14fd9a",
+  "appgroup_name": "Auftragsbest\u00e4tigungs-Abgleich",
+  "apps": {
+    "bestellungen": {
+      "app_id": "69675ac5bada02c87ee882c2",
+      "name": "Bestellungen",
+      "controls": {
+        "lieferant": {
+          "identifier": "lieferant",
+          "label": "Lieferant",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "projektnummer": {
+          "identifier": "projektnummer",
+          "label": "Projektnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "bestelldatum": {
+          "identifier": "bestelldatum",
+          "label": "Bestelldatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "status": {
+          "identifier": "status",
+          "label": "Bestellstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "erfasst": "Erfasst",
+            "bestaetigt": "Best\u00e4tigt",
+            "in_bearbeitung": "In Bearbeitung",
+            "teilweise_geliefert": "Teilweise geliefert",
+            "vollstaendig_geliefert": "Vollst\u00e4ndig geliefert",
+            "abgeschlossen": "Abgeschlossen",
+            "storniert": "Storniert"
+          }
+        },
+        "bestellnummer": {
+          "identifier": "bestellnummer",
+          "label": "Bestellnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "bemerkungen": {
+          "identifier": "bemerkungen",
+          "label": "Bemerkungen",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`)."
+        }
+      }
+    },
+    "bestellpositionen": {
+      "app_id": "69675acc8dbe5955e49fcde0",
+      "name": "Bestellpositionen",
+      "controls": {
+        "bestellung": {
+          "identifier": "bestellung",
+          "label": "Bestellung",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675ac5bada02c87ee882c2"
+        },
+        "positionsnummer": {
+          "identifier": "positionsnummer",
+          "label": "Positionsnummer",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "artikelnummer": {
+          "identifier": "artikelnummer",
+          "label": "Artikelnummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "artikelbezeichnung": {
+          "identifier": "artikelbezeichnung",
+          "label": "Artikelbezeichnung",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "menge": {
+          "identifier": "menge",
+          "label": "Menge",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "einheit": {
+          "identifier": "einheit",
+          "label": "Einheit",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "stueck": "St\u00fcck",
+            "kg": "Kilogramm",
+            "meter": "Meter",
+            "liter": "Liter",
+            "packung": "Packung",
+            "karton": "Karton",
+            "palette": "Palette"
+          }
+        },
+        "einzelpreis": {
+          "identifier": "einzelpreis",
+          "label": "Einzelpreis",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "preiseinheit": {
+          "identifier": "preiseinheit",
+          "label": "Preiseinheit",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "pro_stueck": "pro St\u00fcck",
+            "pro_10_stueck": "pro 10 St\u00fcck",
+            "pro_100_stueck": "pro 100 St\u00fcck",
+            "pro_kg": "pro Kilogramm",
+            "pro_meter": "pro Meter",
+            "pro_liter": "pro Liter"
+          }
+        },
+        "liefertermin": {
+          "identifier": "liefertermin",
+          "label": "Liefertermin",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        }
+      }
+    },
+    "auftragsbestaetigungen": {
+      "app_id": "69675acd70755bedd65b4358",
+      "name": "Auftragsbest\u00e4tigungen",
+      "controls": {
+        "bestellung": {
+          "identifier": "bestellung",
+          "label": "Bestellung",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675ac5bada02c87ee882c2"
+        },
+        "pdf_dokument": {
+          "identifier": "pdf_dokument",
+          "label": "PDF-Dokument",
+          "type": "file",
+          "subtype": null,
+          "fulltype": "file",
+          "description": "An uploaded file. (Or `null`/`None`)\n\nThe field value will be a URL to download the file in the form `https://<hostname>/files/<app-id>/data/<record-id>/<control-identifier>/<internal-id>` or `null`."
+        },
+        "upload_datum": {
+          "identifier": "upload_datum",
+          "label": "Upload-Datum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "lieferant_ab": {
+          "identifier": "lieferant_ab",
+          "label": "Lieferant (aus AB)",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "ab_nummer": {
+          "identifier": "ab_nummer",
+          "label": "AB-Nummer",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "ab_datum": {
+          "identifier": "ab_datum",
+          "label": "AB-Datum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "verarbeitungsstatus": {
+          "identifier": "verarbeitungsstatus",
+          "label": "Verarbeitungsstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "hochgeladen": "Hochgeladen",
+            "ocr_laeuft": "OCR l\u00e4uft",
+            "extrahiert": "Extrahiert",
+            "abgeglichen": "Abgeglichen",
+            "geprueft": "Gepr\u00fcft",
+            "freigegeben": "Freigegeben",
+            "fehler": "Fehler"
+          }
+        }
+      }
+    },
+    "extrahierte_positionen": {
+      "app_id": "69675acd41ac29d1ce772835",
+      "name": "Extrahierte Positionen",
+      "controls": {
+        "auftragsbestaetigung": {
+          "identifier": "auftragsbestaetigung",
+          "label": "Auftragsbest\u00e4tigung",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675acd70755bedd65b4358"
+        },
+        "positionsnummer_ext": {
+          "identifier": "positionsnummer_ext",
+          "label": "Positionsnummer (extrahiert)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "artikelnummer_roh": {
+          "identifier": "artikelnummer_roh",
+          "label": "Artikelnummer (Rohformat)",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "artikelnummer_normalisiert": {
+          "identifier": "artikelnummer_normalisiert",
+          "label": "Artikelnummer (normalisiert)",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "artikelbeschreibung_ext": {
+          "identifier": "artikelbeschreibung_ext",
+          "label": "Artikelbeschreibung (extrahiert)",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`)."
+        },
+        "menge_ext": {
+          "identifier": "menge_ext",
+          "label": "Menge (extrahiert)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "einheit_ext": {
+          "identifier": "einheit_ext",
+          "label": "Einheit (extrahiert)",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "einzelpreis_ext": {
+          "identifier": "einzelpreis_ext",
+          "label": "Einzelpreis (extrahiert)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "preiseinheit_ext": {
+          "identifier": "preiseinheit_ext",
+          "label": "Preiseinheit (extrahiert)",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "liefertermin_ext": {
+          "identifier": "liefertermin_ext",
+          "label": "Liefertermin (extrahiert)",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "extraktionsqualitaet": {
+          "identifier": "extraktionsqualitaet",
+          "label": "Extraktionsqualit\u00e4t",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "hoch": "Hoch",
+            "mittel": "Mittel",
+            "niedrig": "Niedrig",
+            "manuell_korrigiert": "Manuell korrigiert"
+          }
+        },
+        "validierungsstatus": {
+          "identifier": "validierungsstatus",
+          "label": "Validierungsstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "validiert": "Validiert",
+            "fehler": "Fehler bei Validierung",
+            "manuelle_pruefung": "Manuelle Pr\u00fcfung erforderlich"
+          }
+        }
+      }
+    },
+    "abgleichergebnisse": {
+      "app_id": "69675ace96395e535fb05f27",
+      "name": "Abgleichergebnisse",
+      "controls": {
+        "bestellposition": {
+          "identifier": "bestellposition",
+          "label": "Bestellposition",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675acc8dbe5955e49fcde0"
+        },
+        "extrahierte_position": {
+          "identifier": "extrahierte_position",
+          "label": "Extrahierte Position",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675acd41ac29d1ce772835"
+        },
+        "abgleichstatus": {
+          "identifier": "abgleichstatus",
+          "label": "Abgleichstatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "ok": "OK - Keine Abweichung",
+            "mengenabweichung": "Mengenabweichung",
+            "preisabweichung": "Preisabweichung",
+            "lieferterminabweichung": "Lieferterminabweichung",
+            "mehrfachabweichung": "Mehrfachabweichung",
+            "position_fehlt_ab": "Position fehlt in AB",
+            "zusaetzliche_position_ab": "Zus\u00e4tzliche Position in AB",
+            "artikel_nicht_zuordenbar": "Artikelnummer nicht zuordenbar"
+          }
+        },
+        "mengenabweichung_absolut": {
+          "identifier": "mengenabweichung_absolut",
+          "label": "Mengenabweichung (absolut)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "mengenabweichung_prozent": {
+          "identifier": "mengenabweichung_prozent",
+          "label": "Mengenabweichung (%)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "preisabweichung_absolut": {
+          "identifier": "preisabweichung_absolut",
+          "label": "Preisabweichung (absolut)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "preisabweichung_prozent": {
+          "identifier": "preisabweichung_prozent",
+          "label": "Preisabweichung (%)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "liefertermin_differenz_tage": {
+          "identifier": "liefertermin_differenz_tage",
+          "label": "Liefertermin-Differenz (Tage)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "abweichung_kritisch": {
+          "identifier": "abweichung_kritisch",
+          "label": "Abweichung kritisch",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`)."
+        },
+        "kommentar": {
+          "identifier": "kommentar",
+          "label": "Kommentar",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`)."
+        },
+        "bearbeiter": {
+          "identifier": "bearbeiter",
+          "label": "Bearbeiter",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "pruefungsdatum": {
+          "identifier": "pruefungsdatum",
+          "label": "Pr\u00fcfungsdatum",
+          "type": "date",
+          "subtype": "date",
+          "fulltype": "date/date",
+          "description": "A calendar date consisting of year, month and day. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>` or `null`.\n\nFor example: `1642-12-25`."
+        },
+        "freigabestatus": {
+          "identifier": "freigabestatus",
+          "label": "Freigabestatus",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`).\n\nThe available options are defined in the `lookup_data` attribute of this control's LivingApp.\n\nThe field value will be the key in this `lookup_data` attribute or `null`.",
+          "lookup_data": {
+            "offen": "Offen",
+            "in_pruefung": "In Pr\u00fcfung",
+            "akzeptiert": "Akzeptiert",
+            "rueckfrage": "R\u00fcckfrage erforderlich",
+            "abgelehnt": "Abgelehnt",
+            "freigegeben": "Freigegeben"
+          }
+        }
+      }
+    },
+    "abgleichsprozess": {
+      "app_id": "69675acfc4148645edf5884f",
+      "name": "Abgleichsprozess",
+      "controls": {
+        "bestellung": {
+          "identifier": "bestellung",
+          "label": "Bestellung",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to another LivingApp record from a target lookup app (or `null`).\n\nThe field value will be a valid record URL in the form `https://<hostname>/rest/apps/<app-id>/records/<record-id>` or `null`.",
+          "lookup_app": "https://my.living-apps.de/rest/apps/69675ac5bada02c87ee882c2"
+        },
+        "pdf_upload": {
+          "identifier": "pdf_upload",
+          "label": "PDF-Auftragsbest\u00e4tigung",
+          "type": "file",
+          "subtype": null,
+          "fulltype": "file",
+          "description": "An uploaded file. (Or `null`/`None`)\n\nThe field value will be a URL to download the file in the form `https://<hostname>/files/<app-id>/data/<record-id>/<control-identifier>/<internal-id>` or `null`."
+        },
+        "upload_zeitpunkt": {
+          "identifier": "upload_zeitpunkt",
+          "label": "Upload-Zeitpunkt",
+          "type": "date",
+          "subtype": "datetimeminute",
+          "fulltype": "date/datetimeminute",
+          "description": "A specific moment in time consisting of year, month, day, hour and minute. (Or `null`/`None`)\n\nThe field value will be a string in the format `<YYYY>-<MM>-<DD>T<HH>:<MM>` or `null`.\n\nFor example: `1879-03-14T11:30`."
+        },
+        "automatischer_abgleich": {
+          "identifier": "automatischer_abgleich",
+          "label": "Automatischen Abgleich durchf\u00fchren",
+          "type": "bool",
+          "subtype": null,
+          "fulltype": "bool",
+          "description": "A boolean value, i.e. `true` or `false` (or `null`)."
+        },
+        "toleranz_menge_prozent": {
+          "identifier": "toleranz_menge_prozent",
+          "label": "Toleranz Menge (%)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "toleranz_preis_prozent": {
+          "identifier": "toleranz_preis_prozent",
+          "label": "Toleranz Preis (%)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "toleranz_liefertermin_tage": {
+          "identifier": "toleranz_liefertermin_tage",
+          "label": "Toleranz Liefertermin (Tage)",
+          "type": "number",
+          "subtype": null,
+          "fulltype": "number",
+          "description": "A decimal number value (or `null`).",
+          "precision": null
+        },
+        "bearbeiter_name": {
+          "identifier": "bearbeiter_name",
+          "label": "Bearbeiter",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`)."
+        },
+        "bemerkungen_prozess": {
+          "identifier": "bemerkungen_prozess",
+          "label": "Bemerkungen",
+          "type": "string",
+          "subtype": "textarea",
+          "fulltype": "string/textarea",
+          "description": "A string value that can contain multiple lines of text (or `null`)."
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Bestellungen",
+      "Bestellpositionen",
+      "Auftragsbest\u00e4tigungen",
+      "Extrahierte Positionen",
+      "Abgleichergebnisse",
+      "Abgleichsprozess"
+    ]
+  }
+}
